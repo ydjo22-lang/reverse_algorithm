@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-gray-950 text-white font-sans antialiased;
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded-full;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+
+  .instagram-btn {
+    @apply inline-flex items-center gap-3 px-6 py-3 rounded-2xl font-semibold text-white transition-all duration-200;
+    background: linear-gradient(135deg, #833AB4, #FD1D1D, #F77737);
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+  }
+
+  .instagram-btn:hover {
+    @apply scale-105 shadow-lg;
+    box-shadow: 0 0 30px rgba(253, 29, 29, 0.4);
+  }
+
+  .instagram-btn:active {
+    @apply scale-95;
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.float-anim {
+  animation: float 4s ease-in-out infinite;
+}
+
+.glow-pink {
+  box-shadow: 0 0 40px rgba(253, 29, 29, 0.3);
+}
+
+.glow-purple {
+  box-shadow: 0 0 40px rgba(131, 58, 180, 0.3);
+}
